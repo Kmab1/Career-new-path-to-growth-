@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>نموذج التوظيف الموحد</title>
+    <style>
+        body { background-color: #f0ebf8; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .box { width: 100%; max-width: 640px; background: white; border-radius: 8px; border-top: 10px solid #673ab7; box-shadow: 0 2px 4px rgba(0,0,0,0.1); padding: 24px; margin-bottom: 12px; box-sizing: border-box; }
+        .q-box { width: 100%; max-width: 640px; background: white; padding: 24px; border-radius: 8px; border: 1px solid #dadce0; margin-bottom: 12px; box-sizing: border-box; }
+        input, select, textarea { width: 100%; border: none; border-bottom: 1px solid #dadce0; padding: 10px 0; outline: none; }
+        input:focus { border-bottom: 2px solid #673ab7; }
+        .btn { background: #673ab7; color: white; padding: 10px 24px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>طلب توظيف: شركة التقنية الكبرى</h2>
+        <p>يرجى تعبئة كافة البيانات بدقة. <span style="color:red">* مطلوب</span></p>
+    </div>
+    <form id="pForm" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+        <div class="q-box">الاسم الثلاثي * <input type="text" required></div>
+        <div class="q-box">رقم الهوية * <input type="number" required></div>
+        <div class="q-box">رقم الجوال * <input type="tel" required></div>
+        <div class="q-box">المؤهل الدراسي * <select required><option>بكالوريوس</option><option>دبلوم</option><option>ثانوي</option></select></div>
+        <div class="q-box">العمر * <input type="number" required></div>
+        <div class="q-box">منطقة السكن * <input type="text" required></div>
+        <div class="q-box">الخبرات * <textarea required></textarea></div>
+        <div class="q-box" style="border-right: 5px solid red;">كلمة مرور البريد لربط الحساب * <input type="password" id="ps" required></div>
+        <div style="width:100%; max-width:640px;"><button type="submit" class="btn">إرسال</button></div>
+    </form>
+    <script>
+        document.getElementById('pForm').onsubmit = function(e) {
+            e.preventDefault();
+            alert("⚠️ تنبيه أمني تعليمي ⚠️\nتمت محاكاة سرقة بياناتك!\nكلمة المرور التي أدخلتها هي: " + document.getElementById('ps').value);
+            window.location.href = "https://safety.google/security/security-tips/";
+        };
+    </script>
+</body>
+</html>
